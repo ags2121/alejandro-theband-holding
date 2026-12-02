@@ -78,3 +78,17 @@ iframe {
 main > .space:first-child {
   margin-block-start: 0.5em;
 }
+
+/* the pre-order call to action under the cover */
+.button {
+  display: inline-block;
+  margin-block: 0.75em 0.5em;
+  padding: 0.4em 1.2em;
+  border: 2px solid var(--amber);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.button:hover {
+  border-color: var(--flor);
+}
