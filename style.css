@@ -92,3 +92,15 @@ main > .space:first-child {
 .button:hover {
   border-color: var(--flor);
 }
+
+/* gap above the first video matches the caption -> next-video gap
+   (caption 1em margin + <br> line 1.7em + container 2em = 4.7em) */
+.space + .container {
+  margin-block-start: 4.7em;
+}
+
+/* bottom info groups: 2em apart, so they read as groups, not one list
+   ("Listen:" after the <br> lands at the same 4.7em as the video gaps) */
+.group {
+  margin-block-start: 2em;
+}
