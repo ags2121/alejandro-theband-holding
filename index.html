@@ -8,50 +8,154 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+      html { scroll-behavior: smooth; }
+
+      /* header: nav left, wordmark centered, socials right */
+      header {
+        position: sticky; top: 0; z-index: 10;
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+        padding: 12px 24px; background: var(--ink);
+      }
+      header nav { display: flex; gap: 20px; }
+      header nav a { text-decoration: none; font-weight: 700; }
+      header .logo img { display: block; height: 56px; width: auto; }
+      .socials { display: flex; justify-content: flex-end; gap: 16px; }
+      .socials a { width: 22px; height: 22px; background: var(--cream); transition: background 150ms;
+        -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+      .socials a:hover { background: var(--amber); }
+      @media (max-width: 760px) {
+        /* stacked header is too tall to keep pinned on a phone, so it scrolls away */
+        header { position: static; grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 12px 16px 8px; }
+        header .logo { order: -1; }
+        header .logo img { height: 44px; }
+        /* 44px tap targets */
+        header nav { gap: 4px; }
+        header nav a { padding: 10px 6px; }
+        .socials { justify-content: center; gap: 0; }
+        .socials a { width: 44px; height: 44px; -webkit-mask-size: 22px; mask-size: 22px; }
+      }
+
+      .hero { display: block; width: 100%; max-height: 80vh; object-fit: cover; }
+      section { padding-top: 1em; scroll-margin-top: 100px; }
+      h2 { font-size: 1.1em; margin: 2.5em 0 1em; }
+      .shows { list-style: none; padding: 0; margin: 0; }
+      .shows li { padding: 0.6em 0; border-bottom: 1px solid #3c3838; }
+      .shows li:last-child { border-bottom: 0; }
+      .shows b { display: block; }
+      form { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+      input[type=email] {
+        flex: 1 1 240px; max-width: 320px; padding: 0.5em 0.8em;
+        border: 2px solid var(--cream); border-radius: 0; background: transparent;
+        color: var(--cream); font: inherit; font-size: 16px;
+      }
+      button { font: inherit; cursor: pointer; background: transparent; color: var(--amber); }
+      form .button { margin: 0; }
+      /* long prose reads better left-aligned than centered */
+      .bio { text-align: left; }
+      .bio .byline { text-align: center; }
+      .hp { position: absolute; left: -9999px; }
+    </style>
   </head>
   <body>
+    <header>
+      <nav>
+        <a href="/con-gusto/">listen</a>
+        <a href="#videos">videos</a>
+        <a href="#tour">tour</a>
+        <a href="#connect">connect</a>
+        <a href="#about">about</a>
+      </nav>
+      <a href="/" class="logo"><img src="/i/title.jpg" alt="alejandro" class="wordmark"></a>
+      <div class="socials">
+        <a href="https://alejandrotheband.bandcamp.com" target="_blank" aria-label="Bandcamp" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/bandcamp.svg)"></a>
+        <a href="https://music.apple.com/us/album/con-gusto/6814030884" target="_blank" aria-label="Apple Music" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/applemusic.svg)"></a>
+        <a href="https://open.spotify.com/artist/2LGQgdvM4l8g5hwUAjbTKr" target="_blank" aria-label="Spotify" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg)"></a>
+        <a href="https://www.instagram.com/alejandro_theband/" target="_blank" aria-label="Instagram" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg)"></a>
+        <a href="https://www.tiktok.com/@alejandrotheband" target="_blank" aria-label="Tik Tok" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg)"></a>
+        <a href="https://www.youtube.com/@alejandrotheband" target="_blank" aria-label="YouTube" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg)"></a>
+        <a href="https://www.facebook.com/alejandrotheband" target="_blank" aria-label="Facebook" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/facebook.svg)"></a>
+      </div>
+    </header>
+
+    <img src="/i/band.jpg" alt="alejandro, photographed by Josie Keefe and Jonny Campolo" class="hero" width="1200" height="825" fetchpriority="high">
+
     <main>
-      <p class="space"><a href="https://alejandrotheband.bandcamp.com" target="_blank"><img src="i/title.jpg" alt="alejandro" width="600" class="wordmark"/></a></p>
+      <section id="videos">
+        <div class="container"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/ubxWFNi0-Ow" title="anaheim" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p>"anaheim" | video by jon campolo</p>
+        <div class="container"><iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/FNQfdtvfegM" title="townie" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p>"townie" | video by jon campolo</p>
+      </section>
 
-      <p class="space">
-        <a href="https://alejandrotheband.bandcamp.com" target="_blank"><img src="i/cover.jpg" width="300" height="300" alt="alejandro - '¡Con Gusto!' cover"></a><br>
-        <a href="https://alejandrotheband.bandcamp.com" target="_blank" class="button">pre-order</a><br>
-        new album <em>¡Con Gusto!</em> out 5 February 2027
-      </p>
+      <section id="tour">
+        <h2>tour</h2>
+        <ul class="shows">
+          <li><b>SAT MARCH 13 – NYC</b>Empire Stage with The Michael Rocketship Big Band and TBD</li>
+          <li><b>SUN MARCH 14 – PHILLY</b>Harmonie Hall with Strawberry Hands and TBD</li>
+          <li><b>WEDS MARCH 17 – KINGSTON</b>Nightswim with Larry Locust and TBD</li>
+          <li><b>THURS MARCH 18 – WORCESTER</b>The Firehouse with Berm and Signal Chain</li>
+          <li><b>FRI MARCH 19 – PROVIDENCE</b>AS220 with Jonathan Something and Justice Cow</li>
+          <li><b>SAT MARCH 20 – PORTLAND</b>Blue with Clearwater Swimmers and Erev</li>
+          <li><b>SUN MARCH 21 – NORTH ADAMS</b>Tourists</li>
+        </ul>
+      </section>
 
-      <div class="container"><iframe width="560" height="315" src="https://www.youtube.com/embed/ubxWFNi0-Ow" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <p>"anaheim" | video by jon campolo</p>
-      <br>
+      <section id="connect">
+        <h2>connect</h2>
+        <!-- posts to the alejandro-signup Lambda (aws/signup_lambda.py), which emails the band via SNS -->
+        <form id="signup">
+          <input type="email" name="email" placeholder="email address" required aria-label="email address">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="submit" class="button">sign up</button>
+        </form>
+        <p id="signup-msg" role="status"></p>
+        <script>
+          document.getElementById('signup').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const f = e.target, msg = document.getElementById('signup-msg');
+            f.querySelector('button').disabled = true;
+            try {
+              const r = await fetch('https://yhqzry32x66r5pvjjbkfm3z3yy0hqtxs.lambda-url.us-east-1.on.aws/', {
+                method: 'POST', headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ email: f.email.value, website: f.website.value }),
+              });
+              if (!r.ok) throw r.status;
+              f.hidden = true;
+              msg.textContent = 'thanks!';
+            } catch {
+              f.querySelector('button').disabled = false;
+              msg.textContent = 'something went wrong, try again?';
+            }
+          });
+        </script>
+      </section>
 
-      <div class="container"><iframe width="560" height="315" src="https://www.youtube.com/embed/FNQfdtvfegM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <p>"townie" | video by jon campolo</p>
-      <br>
+      <section id="about">
+        <h2>about</h2>
+        <div class="bio">
+          <p>On <em>¡Con Gusto!</em>, the debut album from Brooklyn indie pop band Alejandro, people are always on the verge of finding or losing each other. A pair of best friends travel abroad at the dawn of adulthood, not realizing that the trip will mark the end of their brotherly bond. One small-town layabout reminisces about another who’s decided to set out in search of a bigger life. An awkward early stab at romance contains within it the story of a whole relationship to come. A son reflects on his last moments with his father, wondering why he couldn’t be more present while it was still possible.</p>
+          <p>“A lot of the record is me trying to conjure and hold on to these memories that I wasn’t able to form at the time, because I was stressed out or in a weird place,” says singer and songwriter Alex Silva. From that initial impulse to record a moment begins a process of refining, of burnishing and rearranging the lived details until they reveal wider emotional truths—and, in that way, remain alive in the minds of their listeners. As Silva sings in “Road,” a propulsive account of a creative partnership gone bad, streaked with iridescent synth leads and powered by a motorik rhythm section: “Only art survives/The rest is stolen by the past.”</p>
+          <p>Silva draws from a broad swath of inspiration: the diaristic directness of Sun Kil Moon and the elliptical narratives of <em>Blood on the Tracks</em>; the theatrical exuberance and subtle harmonic colorations of Prefab Sprout and Scott Walker; the sneaky sophistication of Third Eye Blind, whose songs, Silva points out, are a lot more musically and emotionally complex than their status as ’90s radio chestnuts would have you believe. His own songs are full of tricky rhythms, jazzy chord changes, unreliable narrators, and lyrics that pull the rug out from beneath your assumptions. But <em>¡Con Gusto!</em> is never ostentatiously elaborate. Most of the time, it’s downright breezy, disguising its compositional ambition and the melancholy or acerbic shades of its writing in musical settings that evoke the beachside locales where several of its stories unfold.</p>
+          <p>Silva began writing the songs that would become <em>¡Con Gusto!</em> in 2022, while his previous band, the math-rock-inflected Personal Space (Tiny Engines), was going on hiatus. Newly in need of an outlet, he found himself reaching toward a more direct and intuitive songwriting mode, starting from the simplest musical ideas—a groove, a fragment of melody, a single chord—and allowing whatever associations they brought out for him to guide the songs’ development. “Picking up on the feeling of a piece of music and opening yourself to it, letting it trigger things in you—that’s a skill in itself. That isn’t always how I’ve written, but it’s how I write now,” he says.</p>
+          <p>Where he might have previously spent time honing every player’s instrumental lines, this time he focused on the core songwriting and his casually expressive singing, trusting his collaborators to fill out the frameworks he’d constructed. They were easy musicians to trust: drummer Jesse Chevan (Taktouka, Personal Space); bassist and keyboardist Charlie Hack; guitarist Ryan El-Solh (Scree, Office Culture); pedal steel player Luke Bergman (Bill Frissell, Andrew Bird); cornetist Mike Irwin (The Walkmen, Elvis Perkins); and saxophonist Ivan Arteaga (Scree). Many of these musicians, fixtures of a Brooklyn scene at the nexus of jazz and indie rock, have worked together in other configurations before, and their conversational interplay lends itself to <em>¡Con Gusto!</em>’s languid and easygoing atmosphere.</p>
+          <p>Chevan and Hack, with whom Silva has collaborated in various bands for over a decade, are as essential to Alejandro as he is: the former’s deep pockets and athletic syncopations lending thrilling kinetic energy to even the ballads; the latter providing worlds of rich texture and color, whether the loping upright bass of “Townie,” the scorching organ of “Prague,” or the aqueous synths of “Road.” Bergman and El-Solh give sultry accents on the bossa-nova-flavored “Party of One, Pt. 2,” one of a diptych of songs about a sleazy divorcee on the prowl. (Now would be a good time to mention that Steely Dan is also an important reference point.) “Cool Friend,” the irrepressible opening track, ends on an angular and dissonant but strangely pleasing horn line from Irwin and Arteaga, painting in sound the song’s story of an old friendship’s slow fizzling, and the narrator’s nonchalance about it.</p>
+          <p>Much like memories themselves, Silva’s songs on <em>¡Con Gusto!</em> are conveyed via vivid but flickering impressions of particular places, colors, scenes: a glass of water by a bedside, an old man on the side of the road, a backpack full of weed and booze, the blackness of a road stretching ahead. These images, somehow, form the emotional centers of his fragmentary stories, their feelings clear and potent even when the associated narrative remains just out of your grasp. Each song has a musical signature that helps to convey the sense of it as tied to a particular place or time: maybe it’s just the way the bass drum falls at the beginning of each verse, or the urgency of Silva’s strummed acoustic guitar. “Songs are like tattoos,” another of Silva’s major influences once famously sang, and his are like that too. The people and places might fade; the ink might, too. But through the music, something fleeting and precious lives on.</p>
+          <p class="byline">– Andy Cush</p>
+        </div>
+        <p class="group">alejandro is:<br>
+          <a href="https://www.instagram.com/ryan_el_solh/" target="_blank">ryan el-solh</a>,
+          <a href="https://www.instagram.com/andycush/" target="_blank">andy cush</a>,
+          <a href="https://alexsilvamusic.biz/" target="_blank">alex silva</a>,
+          <a href="https://www.instagram.com/hack_c/" target="_blank">charlie hack</a>,
+          <a href="https://www.instagram.com/cjheesvsaen/" target="_blank">jesse chevan</a>
+        </p>
+        <p class="group">alejandrotheband at gmail dot com</p>
+      </section>
 
-      <p class="group">Listen:</p>
-      <p><a href="https://alejandrotheband.bandcamp.com" target="_blank">bandcamp</a><br>
-        <a href="https://music.apple.com/us/album/con-gusto/6814030884" target="_blank">apple music</a><br>
-        <a href="https://open.qobuz.com/album/i5oo2hg88w7c1" target="_blank">qobuz</a><br>
-        <a href="https://tidal.com/artist/86278093" target="_blank">tidal</a><br>
-        <a href="https://www.youtube.com/channel/UC9f9TNwhfEpAIfcTClMrZFA" target="_blank">youtube</a><br>
-        <a href="https://open.spotify.com/artist/2LGQgdvM4l8g5hwUAjbTKr" target="_blank">spotify</a> <a href="https://www.theguardian.com/books/2025/mar/05/mood-machine-by-liz-pelly-review-a-savage-indictment-of-spotify" target="_blank">(booooo spotify)</a><br>
-      </p>
-
-      <p class="group">
-        <a href="https://www.instagram.com/alejandro_theband/" target="_blank">Instagram</a><br>
-        <a href="https://www.tiktok.com/@alejandrotheband" target="_blank">Tik Tok</a>
-      </p>
-
-      <p class="group">alejandrotheband at gmail dot com</p>
-
-      <p class="group">alejandro is:<br>
-        <a href="https://www.instagram.com/ryan_el_solh/" target="_blank">ryan el-solh</a>,
-        <a href="https://www.instagram.com/andycush/" target="_blank">andy cush</a>,
-        <a href="https://alexsilvamusic.biz/" target="_blank">alex silva</a>,
-        <a href="https://www.instagram.com/hack_c/" target="_blank">charlie hack</a>,
-        <a href="https://www.instagram.com/cjheesvsaen/" target="_blank">jesse chevan</a>
-      </p>
-      <p class="space"><a href="https://alejandrotheband.bandcamp.com" target="_blank"><img src="i/band.jpg" alt="alejandro, photographed by Josie Keefe and Jonny Campolo" width="600"></a></p>
+      <p class="group">press contact &rarr; <a href="mailto:ever@bighassle.com">ever@bighassle.com</a></p>
+      <p class="group">📸 <a href="https://studiojojo.net" target="_blank">studiojojo.net</a></p>
     </main>
   </body>
 </html>
