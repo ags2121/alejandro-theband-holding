@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Con Gusto! | alejandro</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23272525'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23f0e8d8'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+      /* smart-link style album page: blurred cover behind a card of services */
+      body::before {
+        content: ""; position: fixed; inset: -40px; z-index: -1;
+        background: url(/i/cover.jpg) center / cover;
+        filter: blur(30px) brightness(0.45);
+      }
+      html, body { background: transparent; }
+      main { max-width: 440px; padding-top: 2em; }
+      .card { background: var(--ink); border-radius: 12px; overflow: hidden; text-align: left; }
+      .card > img { display: block; width: 100%; }
+      .head { padding: 16px 20px; text-align: center; }
+      .head h1 { font-size: 1.15em; margin: 0; }
+      .row {
+        display: flex; align-items: center; gap: 14px;
+        padding: 12px 20px; border-top: 1px solid #3c3838;
+      }
+      .ico { width: 28px; height: 28px; flex: none; background: var(--cream);
+        -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+      .row span.name { flex: 1; }
+      .row a.btn {
+        padding: 6px 16px; border: 2px solid var(--amber); border-radius: 999px;
+        text-decoration: none; font-weight: 700; font-size: 0.9em;
+      }
+      .row a.btn:hover { border-color: var(--flor); }
+      .back { display: inline-block; margin-top: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <img src="/i/cover.jpg" alt="alejandro - '¡Con Gusto!' cover">
+        <div class="head">
+          <h1>alejandro - <em>¡Con Gusto!</em></h1>
+        </div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/bandcamp.svg)"></i><span class="name">Bandcamp</span><a class="btn" href="https://alejandrotheband.bandcamp.com" target="_blank">Order</a></div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/applemusic.svg)"></i><span class="name">Apple Music</span><a class="btn" href="https://music.apple.com/us/album/con-gusto/6814030884" target="_blank">Play</a></div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg)"></i><span class="name">Spotify</span><a class="btn" href="https://open.spotify.com/artist/2LGQgdvM4l8g5hwUAjbTKr" target="_blank">Play</a></div>
+        <div class="row"><i class="ico" style="--i: url(/i/qobuz.svg)"></i><span class="name">Qobuz</span><a class="btn" href="https://open.qobuz.com/album/i5oo2hg88w7c1" target="_blank">Play</a></div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tidal.svg)"></i><span class="name">Tidal</span><a class="btn" href="https://tidal.com/artist/86278093" target="_blank">Play</a></div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg)"></i><span class="name">YouTube</span><a class="btn" href="https://www.youtube.com/channel/UC9f9TNwhfEpAIfcTClMrZFA" target="_blank">Watch</a></div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtubemusic.svg)"></i><span class="name">YouTube Music</span><a class="btn" href="https://music.youtube.com/channel/UC9f9TNwhfEpAIfcTClMrZFA" target="_blank">Play</a></div>
+        <div class="row"><i class="ico" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@9/icons/deezer.svg)"></i><span class="name">Deezer</span><a class="btn" href="https://www.deezer.com/en/album/1081722402" target="_blank">Play</a></div>
+      </div>
+      <a class="back" href="/links/">&larr; all links</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>links | alejandro</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23272525'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23f0e8d8'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+      /* linktree-style layout, site palette. sizes measured off linktr.ee:
+         580px card, 28px side padding -> 524px buttons, 64px tall, 8px corners */
+      html, body { background: #161414; }
+      main {
+        box-sizing: border-box; max-width: 580px; margin: 40px auto;
+        padding: 48px 28px 28px; background: var(--ink); border-radius: 24px;
+      }
+      @media (max-width: 620px) { main { margin: 0; border-radius: 0; min-height: 100vh; } }
+      .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+      h1 { font-size: 1.25em; margin: 0.5em 0 0.1em; }
+      .bio { margin: 0 0 1em; }
+      /* icons: simple-icons svgs used as masks so they take the palette color */
+      .socials { display: flex; justify-content: center; gap: 18px; margin: 0 0 1.75em; }
+      .socials a { width: 26px; height: 26px; background: var(--cream); transition: background 150ms;
+        -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+      .socials a:hover { background: var(--amber); }
+      .links a.pill {
+        position: relative; box-sizing: border-box;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 64px; margin-bottom: 14px; padding: 8px 64px;
+        border-radius: 8px;
+        background: var(--cream); color: var(--ink);
+        text-decoration: none; font-weight: 700;
+        transition: transform 150ms, background 150ms;
+      }
+      .links a.pill:hover { transform: scale(1.02); background: var(--amber); }
+      /* optional thumbnail pinned left; title stays centered across the full width */
+      .thumb { position: absolute; left: 8px; top: 8px; width: 48px; height: 48px; border-radius: 4px; object-fit: cover; }
+      span.thumb { display: flex; align-items: center; justify-content: center; font-size: 30px; }
+    </style>
+  </head>
+  <body>
+    <main class="links">
+      <a href="/"><img src="/i/band.jpg" alt="alejandro, photographed by Josie Keefe and Jonny Campolo" class="avatar"></a>
+      <h1>🌹 alejandro 🌹</h1>
+      <p class="bio">new album <em>¡Con Gusto!</em> out 5 February 2027</p>
+      <nav class="socials">
+        <a href="https://www.instagram.com/alejandro_theband/" target="_blank" aria-label="Instagram" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg)"></a>
+        <a href="https://www.tiktok.com/@alejandrotheband" target="_blank" aria-label="Tik Tok" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg)"></a>
+        <a href="https://www.youtube.com/channel/UC9f9TNwhfEpAIfcTClMrZFA" target="_blank" aria-label="YouTube" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg)"></a>
+        <a href="https://alejandrotheband.bandcamp.com" target="_blank" aria-label="Bandcamp" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/bandcamp.svg)"></a>
+        <a href="https://music.apple.com/us/album/con-gusto/6814030884" target="_blank" aria-label="Apple Music" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/applemusic.svg)"></a>
+        <a href="https://open.spotify.com/artist/2LGQgdvM4l8g5hwUAjbTKr" target="_blank" aria-label="Spotify" style="--i: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg)"></a>
+      </nav>
+
+      <a href="/con-gusto/" class="pill"><img src="/i/cover.jpg" alt="" class="thumb"><span>stream/purchase <em>¡Con Gusto!</em></span></a>
+      <a href="https://www.youtube.com/@alejandrotheband" target="_blank" class="pill"><img src="/i/videos-thumb.jpg" alt="" class="thumb">videos</a>
+      <a href="/" class="pill"><span class="thumb" aria-hidden="true">🌐</span>website</a>
+    </main>
+  </body>
+</html>
